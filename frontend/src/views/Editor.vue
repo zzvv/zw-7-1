@@ -10,10 +10,24 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import Toolbar from '../components/Toolbar.vue'
 import ComponentPanel from '../components/ComponentPanel.vue'
 import Canvas from '../components/Canvas.vue'
 import PropertyPanel from '../components/PropertyPanel.vue'
+import { useEditorStore } from '../stores/editor.js'
+
+const store = useEditorStore()
+
+onMounted(() => {
+  try {
+    const tpl = sessionStorage.getItem('datav_template')
+    if (tpl) {
+      store.importJSON(tpl)
+      sessionStorage.removeItem('datav_template')
+    }
+  } catch (e) {}
+})
 </script>
 
 <style scoped>

@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
-  { path: '/', component: () => import('../views/Editor.vue') },
+  { path: '/', component: () => import('../views/TemplateCenter.vue') },
+  { path: '/editor', component: () => import('../views/Editor.vue') },
   { path: '/preview', component: () => import('../views/Preview.vue') }
 ]
 

@@ -1,6 +1,10 @@
 <template>
   <div class="toolbar">
     <div class="toolbar-left">
+      <el-button size="small" text @click="goHome" style="margin-right: 12px">
+        <el-icon><ArrowLeft /></el-icon>
+        <span style="margin-left: 2px">返回模板中心</span>
+      </el-button>
       <span class="logo">DataV 设计器</span>
     </div>
     <div class="toolbar-center">
@@ -54,11 +58,15 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useEditorStore } from '../stores/editor.js'
-import { ArrowLeft, ArrowRight, CopyDocument, Delete, CircleClose, View, Download, Upload } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { ArrowLeft, ArrowRight, CopyDocument, Delete, CircleClose, View, Download, Upload } from '@element-plus/icons-vue'
 
 const store = useEditorStore()
 const router = useRouter()
+
+function goHome() {
+  router.push('/')
+}
 
 const canUndo = computed(() => store.historyIndex > 0)
 const canRedo = computed(() => store.historyIndex < store.history.length - 1)
